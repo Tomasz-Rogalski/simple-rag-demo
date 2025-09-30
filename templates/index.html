@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RAG Flask Demo</title>
+</head>
+<body>
+  <h1>Upload file</h1>
+  <form id="uploadForm" enctype="multipart/form-data" method="post" action="/upload">
+    <input type="file" name="file">
+    <button type="submit">Upload</button>
+  </form>
+
+  <h1>Chat</h1>
+  <input type="text" id="message" placeholder="Ask something...">
+  <button onclick="sendMessage()">Send</button>
+  <div id="chat"></div>
+
+  <script>
+    async function sendMessage() {
+      const msg = document.getElementById("message").value;
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: msg})
+      });
+      const data = await res.json();
+      const div = document.getElementById("chat");
+      div.innerHTML += "<p><b>You:</b> " + msg + "</p>";
+      div.innerHTML += "<p><b>Bot:</b> " + data.answer + "</p>";
+    }
+  </script>
+</body>
+</html>
